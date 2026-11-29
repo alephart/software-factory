@@ -1,7 +1,7 @@
 ---
 tags: [modelo, diagramas, factory]
 creado: 2026-11-06
-actualizado: 2026-11-07
+actualizado: 2026-11-28
 ---
 
 # Diagramas de la fábrica
@@ -10,11 +10,13 @@ Volver a [[README]] · Plan: [[plan-fabrica-2026-10-24]] · Costo: [[costo-por-i
 
 > **Versión visual (la que se usa para explicar):** lienzo de Claude Design «Software Factory · diagramas» —
 > https://claude.ai/artifact/AwAuCkjgLVqRpcatthcU7j (01 Cómo funciona hoy · 02 Avance del plan · 03 A, B, C y D · 04 Seguridad y equipo rojo).
-> Esta nota guarda las mismas ideas en Mermaid para leerlas dentro del vault. Estado al 07/11. El lienzo y esta nota no se sincronizan solos: al cambiar uno, actualizar el otro.
+> Esta nota guarda las mismas ideas en Mermaid para leerlas dentro del vault. **Esta nota está al 28/11; el lienzo, al 07/11** (pendiente
+> de actualizar). No se sincronizan solos: al cambiar uno, actualizar el otro.
 
-## 01 · Cómo funciona hoy
+## 01 · Cómo funciona hoy (al 28/11)
 
-Un issue va de Plane al merge pasando por cinco skills propias. Ninguna etapa avanza sola: cada paso entre etapas lo da una persona, y el merge también.
+Un issue va de Plane al merge pasando por cinco skills propias. Ninguna etapa avanza sola: cada paso entre etapas lo da una persona,
+y el merge también. Desde el 22/11 los agentes trabajan en sandboxes de E2B. **6 intervenciones humanas por ítem** (en naranja).
 
 ```mermaid
 flowchart TB
@@ -34,21 +36,22 @@ flowchart TB
 
   subgraph WORK["Tablero Work · factory.alephart.co en Railway"]
     W1["Tarjeta en Intake"]:::artifact
+    H0(["1 · Persona pulsa Investigate"]):::human
     T1["factory-triage<br/>publica el triage · máx. 400 palabras"]:::agent
-    H1(["Persona responde las preguntas<br/>en un comentario nuevo"]):::human
-    H2(["Persona mueve a Planning<br/>= aprueba el triage"]):::human
+    H1(["2 · Persona responde las preguntas<br/>en un comentario nuevo"]):::human
+    H2(["3 · Persona mueve a Planning<br/>= aprueba el triage"]):::human
     PL["factory-plan<br/>plan vN en el issue y en docs/tasks"]:::agent
-    H4(["Persona abre una sesión nueva<br/>con otro modelo"]):::human
+    H4(["4 · Persona abre una sesión nueva<br/>con Opus"]):::human
     PR["factory-plan-review<br/>solo lee · máx. 500 palabras"]:::agent
     V{"Veredicto del plan"}:::gate
     H5(["Persona pide el plan vN+1<br/>en la sesión de la tarjeta"]):::human
-    H3(["Persona pulsa Build"]):::human
+    H3(["5 · Persona pulsa Build"]):::human
     GATE1{{"Gate del tablero<br/>¿tiene plan:aprobado?"}}:::gate
     REJ["Transición rechazada"]:::neutral
     B["Builder de Mastra<br/>implementa el último plan y abre el PR"]:::agent
   end
-  SB["Sandbox local con HOME propio<br/>sin aislamiento real · E2B pendiente"]:::risk
-  G1 --> W1 -- "Investigate" --> T1 --> H1 --> H2 --> PL --> H4 --> PR --> V
+  SB["Sandbox E2B · 60 min · 4 GB<br/>sin secretos del servidor · solo GH_TOKEN"]:::guard
+  G1 --> W1 --> H0 --> T1 --> H1 --> H2 --> PL --> H4 --> PR --> V
   V -- "AJUSTAR o REPLANTEAR" --> H5 --> PL
   V -- "APROBAR y pone la etiqueta" --> H3 --> GATE1
   GATE1 -- "no" --> REJ
@@ -56,86 +59,137 @@ flowchart TB
   B -. "corre en" .- SB
 
   subgraph REV["Tablero Review · la tarjeta la crea el webhook"]
+    H6(["6 · Persona pulsa Review"]):::human
     R1["factory-review<br/>Verdict + Reviewed head"]:::agent
     R2{"¿approve?"}:::gate
     RB["El builder corrige y empuja"]:::agent
     RR["factory-rereview"]:::agent
     FV{{"Check factory-verdict<br/>desde 2 rondas exige además<br/>un Approve humano"}}:::gate
   end
-  B --> R1 --> R2
+  B --> H6 --> R1 --> R2
   R2 -- "request changes" --> RB --> RR --> R2
   R2 -- "approve" --> FV
-  FV --> M(["Merge humano"]):::human --> DN["Done · tarjetas cerradas"]:::done
+  FV --> M(["7 · Merge humano"]):::human --> DN["Done · tarjetas cerradas"]:::done
 
   classDef human fill:#fdecc8,stroke:#b7791f,color:#3b2a06
   classDef agent fill:#dbeafe,stroke:#2563eb,color:#0b2447
   classDef gate fill:#fde2e1,stroke:#c0392b,color:#4a1410,stroke-width:2px
   classDef artifact fill:#eef1f4,stroke:#7b8794,color:#1f2933
   classDef guard fill:#dcf5e7,stroke:#1f8a52,color:#0c3a22
-  classDef risk fill:#fff1f0,stroke:#c0392b,color:#4a1410,stroke-dasharray:5 3
   classDef neutral fill:#f5f6f8,stroke:#a0a9b4,color:#3e4c59
   classDef done fill:#c9efd9,stroke:#1f8a52,color:#0c3a22,stroke-width:2px
 ```
 
-*Flujo actual de Plane a Done en factory-sandbox, con las decisiones humanas y los gates de máquina.*
+*Flujo actual en factory-sandbox. El 2 (responder) y el 3 (mover) son dos pasos; el 4 es manual porque la 0.24 no deja elegir modelo por etapa.*
+
+## 01b · Cómo va a funcionar con las automatizaciones de la 0.24 (en construcción, 28/11)
+
+Dos ramas de `factory-server`, una a la vez: *Auto-start runs* con una regla de comentarios propia, y la regla `/plan`. La revisión
+del plan sigue manual con Opus (ninguna llave sale de la Factory). **De 6 a 4 intervenciones.** En verde, lo que pasa solo.
+
+```mermaid
+flowchart TB
+  W1["Issue nuevo de un autor con escritura<br/>→ tarjeta en Intake"]:::artifact
+  T1["factory-triage arranca solo<br/>Auto-start runs · rama 1"]:::auto
+  H1(["1 · Persona responde el triage<br/>con /plan en el comentario"]):::human
+  RULE{{"Regla propia en issueCommentCreated · rama 2<br/>¿/plan, autor con escritura y tarjeta en Triage?"}}:::gate
+  NADA["No pasa nada<br/>sin re-triage ni cambio de etapa"]:::neutral
+  PL["Pasa a Planning solo<br/>factory-plan publica el plan vN"]:::auto
+  H2(["2 · Persona abre una sesión nueva con Opus<br/>factory-plan-review"]):::human
+  V{"Veredicto del plan"}:::gate
+  H5(["Persona pide el plan vN+1"]):::human
+  H3(["3 · Persona pulsa Build"]):::human
+  GATE1{{"Gate · ¿plan:aprobado?"}}:::gate
+  B["Builder en E2B · abre el PR"]:::agent
+  R1["factory-review arranca sola<br/>Auto-start runs · rama 1"]:::auto
+  R2{"¿approve?"}:::gate
+  RB["Builder corrige · factory-rereview"]:::agent
+  FV{{"factory-verdict"}}:::gate
+  M(["4 · Merge humano"]):::human
+  W1 --> T1 --> H1 --> RULE
+  RULE -- "no" --> NADA
+  RULE -- "sí" --> PL --> H2 --> V
+  V -- "AJUSTAR o REPLANTEAR" --> H5 --> PL
+  V -- "APROBAR" --> H3 --> GATE1 -- "sí" --> B --> R1 --> R2
+  R2 -- "request changes" --> RB --> R2
+  R2 -- "approve" --> FV --> M
+
+  NOTE["Cuidados<br/>· un issue de autor sin permiso sigue pidiendo aprobación<br/>· Auto-start solo en el proyecto de factory-sandbox<br/>· comentar en Planning ya no dispara un re-triage"]:::guard
+  NOTE -.- RULE
+
+  classDef human fill:#fdecc8,stroke:#b7791f,color:#3b2a06
+  classDef agent fill:#dbeafe,stroke:#2563eb,color:#0b2447
+  classDef auto fill:#c9efd9,stroke:#1f8a52,color:#0c3a22,stroke-width:2px
+  classDef gate fill:#fde2e1,stroke:#c0392b,color:#4a1410,stroke-width:2px
+  classDef artifact fill:#eef1f4,stroke:#7b8794,color:#1f2933
+  classDef guard fill:#dcf5e7,stroke:#1f8a52,color:#0c3a22
+  classDef neutral fill:#f5f6f8,stroke:#a0a9b4,color:#3e4c59
+```
+
+*Lo que se construye ahora. Cada rama se prueba con un issue nuevo de factory-sandbox y se mide contra el #27 (~USD 4,4; ~20 min de trabajo real).*
 
 ## 02 · Avance del plan hasta la meta
 
-Los bloques 1 y 2, las pruebas de 1A y el 3.1 de CC están cerrados. Lo que sigue, en el orden del 07/11: separar CC y Agenttia, montar el repo y los entornos de Agenttia, la fase 4 (E2B) y E1. La meta es el primer ítem de Agenttia hecho por la Factory con aislamiento real.
+Desde el 16/11 **CC es el primer producto** de la Factory y Agenttia está en pausa. La fase 4 tiene E2B y respaldo hechos (22/11);
+ahora se bajan las intervenciones en la 0.24 y después se sube Mastra a la 0.29.
 
-> Estado revisado el 07/11 en el repo de CC, Railway y Plane.
+> Estado revisado el 28/11 en el vault, el código de `factory-server` y la entrada del 22/11.
 
 ```mermaid
 flowchart TB
   subgraph FAB["Fábrica · FACTORY-11"]
     B0["Bloque 0 · Higiene<br/>límites de interacción ✓ · regla de confianza ✓<br/>falta: proyecto SANDBOX, labels destino, invitar a Nicole"]:::partial
-    B1["Bloque 1 · Servidor en Railway ✓<br/>29/10 · issue 19 → PR 20 → Done<br/>con el bot de producción"]:::done
+    B1["Bloque 1 · Servidor en Railway ✓<br/>29/10 · issue 19 → PR 20 → Done"]:::done
     B2["Bloque 2 · Gate completo ✓<br/>02/11 · request changes en vivo<br/>y tope de rondas con persona"]:::done
     B0 --> B1 --> B2
   end
 
-  subgraph COST["FACTORY-12 · bajar el costo por ítem · USD 4,86 tras la 1A"]
-    F1["1A · Reviews propias y cortas,<br/>skills en inglés, presupuesto de largo<br/>PR 12 fusionado"]:::done
-    F1b["Pruebas de 1A ✓<br/>issue 24 · USD 4,86 · −29%"]:::done
-    F2["2 · Modelo por etapa<br/>contribuir código a Mastra"]:::todo
+  subgraph F4["Fase 4 · aislamiento, respaldo y menos intervenciones"]
+    E2B["4.1 · E2B ✓ 22/11<br/>#27 → PR #28 · sin secretos del servidor"]:::done
+    BK["4.1b · Respaldo diario a R2 ✓ 22/11<br/>restauración probada"]:::done
+    INT["Bajar intervenciones en la 0.24<br/>de 6 a 4 · Auto-start y /plan · 28/11"]:::active
+    UPG["Subir Mastra 0.24 → 0.29<br/>ítem propio · rehace tablero y gate"]:::todo
+    CLN["Limpieza de sandboxes pausadas<br/>y medir el monorepo"]:::todo
+    E2B --> INT --> UPG
+    BK --> UPG
+    E2B --> CLN
+  end
+  B2 --> E2B
+  B2 --> BK
+
+  subgraph COST["FACTORY-12 · costo por ítem"]
+    F1["1A · Reviews propias y cortas ✓<br/>issue 24 · USD 4,86 · −29%"]:::done
+    F1c["En E2B ✓ · #27 · ~USD 4,4<br/>revisión del plan con Sonnet: no comparable"]:::done
+    F2["2 · Modelo por etapa<br/>ni la 0.29 lo trae"]:::todo
     F3["3 · Carril express = A"]:::todo
-    F4["4 · Memoria observacional"]:::todo
-    F1 --> F1b --> F2 --> F3 --> F4
+    F4n["4 · Memoria observacional"]:::todo
+    F1 --> F1c --> F2 --> F3 --> F4n
   end
   B2 --> F1
 
-  subgraph CC["Bloque 3 · CC, por su propio flujo"]
-    direction TB
-    C1["3.1 · staging ✓ 07/11<br/>cc-agent ← cc-stage con Wait for CI"]:::done
-    C1P["3.1 · producción ✓ 07/11<br/>agent ← master con Wait for CI"]:::done
-    CZ["Congelado 23–28/11<br/>congreso de EMA · autodeploy apagado"]:::hard
-    C9["1/12 · fin de Config as Code<br/>falta el staging de Agenttia · REQUEST-9"]:::hard
-    C2["3.2 · Sentry en apps/agent<br/>sin fecha"]:::todo
-    E1N["6 · E1 · escáneres<br/>de seguridad en CI"]:::todo
-    C1 --> C1P --> CZ --> C9
-    C1P --> C2
+  subgraph CC["CC · primer producto desde el 16/11"]
+    C1["3.1 · staging y producción ✓ 07/11<br/>Wait for CI"]:::done
+    SEP["3 · Separar CC y Agenttia ✓<br/>ADR 040 aceptado 16/11 · falta su commit"]:::partial
+    CZ["Congelado 23–28/11 · EMA<br/>autodeploy vuelve el 29/11"]:::hard
+    GHT["Antes de la App en CC:<br/>alcance del GH_TOKEN"]:::todo
+    TM["Protección de ramas<br/>GitHub Pro en alephart o CI + Wait for CI"]:::todo
+    APP["App de la Factory en CC"]:::todo
+    C2["3.2 · Sentry · sin fecha"]:::todo
+    E1N["E1 · escáneres de seguridad en CI"]:::todo
+    C1 --> SEP --> GHT --> APP
+    C1 --> CZ
+    TM --> APP
+    C1 --> C2
   end
+  E2B --> GHT
+  UPG -. "orden por decidir" .-> APP
 
-  subgraph F4B["Bloque 4 · Agenttia y fase 4 · orden del 07/11"]
-    SEP["3 · Separar CC y Agenttia<br/>ADR 040 · siguiente, 08/11"]:::active
-    AR["4 · Agenttia: repo en Alephart-Co,<br/>staging y workspace en Railway"]:::todo
-    E2B["5 · E2B · aislamiento real<br/>alternativas de costo por revisar"]:::todo
-    BK["4.1b · Respaldo diario<br/>de la base a R2"]:::todo
-    TM["4.3 · GitHub Team + ruleset<br/>factory-verdict sin bypass"]:::todo
-    AP["4.4 · App de la Factory<br/>en el repo de Agenttia"]:::todo
-    SEP --> AR --> TM --> AP
-    AR --> E2B --> AP
-  end
-  C1P --> SEP
-  AR -. "saca el staging de Agenttia<br/>antes del 1/12" .-> C9
-  E2B -. "después" .-> E1N
-  B2 --> BK
+  AG["Agenttia en pausa desde el 16/11<br/>staging deja de desplegar el 1/12<br/>riesgo aceptado · plan B de ~10 min"]:::later
 
-  GOAL(["META · un ítem de Agenttia recorre<br/>Plane → Factory → merge con factory-verdict<br/>obligatorio y aislamiento real"]):::goal
-  AP --> GOAL
-
-  B5["Bloque 5 · cuando el volumen lo pida<br/>skills puente Plane, Plane Pro, MCP curado, Seer"]:::later
-  GOAL -.-> B5
+  GOAL(["META · un ítem de CC recorre<br/>Plane → Factory → merge con factory-verdict<br/>y aislamiento real"]):::goal
+  APP --> GOAL
+  GOAL -. "después" .-> E1N
+  GOAL -.-> AG
 
   classDef done fill:#c9efd9,stroke:#1f8a52,color:#0c3a22,stroke-width:2px
   classDef partial fill:#e6f4d7,stroke:#5f8a1f,color:#24360a,stroke-dasharray:5 3
@@ -146,7 +200,7 @@ flowchart TB
   classDef later fill:#f5f6f8,stroke:#a0a9b4,color:#3e4c59,stroke-dasharray:3 3
 ```
 
-*Bloques del plan del 24/10 con su estado y dependencias, hasta la meta de la fase 4.*
+*Bloques con su estado y dependencias, hasta la meta en CC. El orden entre la subida a la 0.29 y la entrada a CC no está decidido.*
 
 ```mermaid
 gantt
@@ -157,20 +211,20 @@ gantt
     Bloque 1 · servidor en Railway       :done, b1, 2026-10-26, 2026-10-29
     Bloque 2 · gate completo             :done, b2, 2026-10-29, 2026-11-02
     FACTORY-12 1A fusionado              :done, f12, 2026-11-02, 1d
-    Bloque 4 · E2B y Agenttia, diciembre sin fecha fija :b4, 2026-11-09, 2026-12-31
-  section Agenttia
-    Separar CC y Agenttia arranca        :milestone, sep, 2026-11-08, 0d
-    Staging de Agenttia fuera de Conversion :crit, agst, 2026-11-08, 2026-12-01
+    4.1 E2B y 4.1b respaldo              :done, f4, 2026-11-16, 2026-11-22
+    Bajar intervenciones en la 0.24 arranca :milestone, int, 2026-11-28, 0d
   section CC
     3.1 Railway en staging               :done, c1s, 2026-10-26, 2026-11-07
     3.1 Railway en producción            :done, c1p, 2026-11-07, 1d
+    Separar CC y Agenttia · ADR 040      :done, sep, 2026-11-08, 2026-11-16
     Autodeploy de producción apagado     :crit, off, 2026-11-22, 2026-11-29
     Congelado por el congreso de EMA     :crit, frz, 2026-11-23, 2026-11-28
-    REQUEST-9 vence                      :milestone, crit, r9, 2026-12-01, 0d
-    3.2 Sentry si no alcanza antes       :c2, 2026-12-01, 2026-12-31
+  section Agenttia
+    En pausa desde el 16/11              :ag, 2026-11-16, 2026-12-01
+    Staging deja de desplegar · REQUEST-9 :milestone, crit, r9, 2026-12-01, 0d
 ```
 
-*Solo las fechas que están escritas en el vault. El bloque 4 no tiene fecha fija: el plan dice «Agenttia en diciembre».*
+*Solo las fechas que están escritas en el vault. La subida a la 0.29 y la entrada a CC no tienen fecha.*
 
 ## 03 · Qué se logra con A, B, C y D
 
@@ -223,17 +277,18 @@ flowchart LR
     S3["Cero credenciales de producción<br/>solo repos de prueba"]:::guard
     S4["Merge humano + factory-verdict"]:::guard
     S5["Review de tenancy y RLS<br/>RLS probada con otro tenant"]:::guard
+    S6["Sandboxes E2B sin secretos del servidor<br/>las llaves de modelo quedan en la Factory"]:::guard
   end
 
   subgraph GAP["Huecos"]
     direction TB
-    H1["Sin aislamiento real<br/>del 27/10 al 02/11 corrió como root"]:::risk
+    H1["El GH_TOKEN de la sandbox cubre toda la instalación<br/>de la App · aislamiento real con E2B desde el 22/11<br/>del 27/10 al 02/11 corrió como root"]:::risk
     H2["CI sin escaneos<br/>solo typecheck, lint y pruebas"]:::risk
     H3["Agentes conversacionales<br/>sin pruebas de ataque"]:::risk
     H4["Nadie ataca la fábrica"]:::risk
   end
 
-  X1["4.1 · E2B"]:::todo
+  X1["Acotar el token antes de la App en CC<br/>4.1 · E2B ✓ 22/11"]:::todo
   X2["E1 · escáneres"]:::proposal
   X3["E2 · escenarios de ataque"]:::proposal
   X4["E3 · agente atacante"]:::proposal
@@ -253,7 +308,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  E2B["4.1 · E2B · aislamiento real"]:::todo
+  E2B["4.1 · E2B · aislamiento real ✓ 22/11"]:::todo
   subgraph PROP["Propuesta E · equipo rojo en tres capas"]
     E1["E1 · Escáneres en CI · prioridad 1<br/>Gitleaks · pnpm audit u osv-scanner · Dependabot<br/>Semgrep · advisors de Supabase"]:::proposal
     E2["E2 · Escenarios de ataque · prioridad 3<br/>sobre kit/harness, solo contra staging<br/>inyección · cruce de clínicas<br/>fuga de prompt o datos · abuso de tools"]:::proposal
@@ -305,7 +360,7 @@ flowchart TB
     O7["7 · D<br/>ciclo de aprendizaje"]:::p3
     PRE --> O2 --> O3 --> O4 --> O5 --> O6 --> O7
   end
-  E2B["4.1 · E2B"]:::hard
+  E2B["4.1 · E2B ✓ 22/11"]:::hard
   E2B -- "requisito" --> O6
   HAR["kit/harness instalado<br/>primera instalación: Agenttia"]:::hard
   HAR -- "requisito" --> O3

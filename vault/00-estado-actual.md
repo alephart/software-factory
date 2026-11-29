@@ -1,6 +1,6 @@
 ---
 tags: [estado, handoff]
-actualizado: 2026-11-22
+actualizado: 2026-11-28
 ---
 
 # Estado actual — leer primero al iniciar una sesión nueva
@@ -26,22 +26,20 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
 | **CC** | Piloto en producción. **3.1 cerrado (07/11):** el runtime despliega por la integración de GitHub con *Wait for CI*: `cc-agent` ← `cc-stage` (PLATFORM-74) y `agent` ← `master` (PLATFORM-75, ADR 039). Producción ya no usa Config as Code. **REQUEST-9 sigue abierto** por el environment `staging` de Agenttia (vence el **2026-12-01**). Congelado 23–28/11 (congreso de EMA): el autodeploy de producción se apaga del 22 al 29/11. REQUEST-10 Done. C (Sentry) sin fecha |
 | **Separación CC / Agenttia** | **Punto 3 en curso.** ADR 040 *Propuesto* (sin commit) con 4 decisiones abiertas. Supabase ya separado por producto (08/11). Repo de Agenttia creado en `Alephart-Co` con la antigua `stage` de CC, rama principal `main` (09/11); su ruleset no se aplica en Free |
 
-**Siguiente — al 22/11 (fase 4 en uso; ver entradas del 21 y 22/11):**
+**Siguiente — al 28/11 (fase 4 en uso; ver entradas del 21, 22 y 28/11):**
 - **Hecho:** E2B activo (4.1) y respaldo diario a R2 con restauración probada (4.1b). Primer recorrido completo en E2B (#27 → PR #28).
 - **Pendiente de cierre del 22/11:** costos del 22/11 leídos el 23/11 (~USD 4,4 el ítem, ver entrada del 23/11); PR #16 desplegado el 22/11
   (esa vez llegó la alerta, como se esperaba): comprobar en el redeploy siguiente que ya no llega; *squash* obligatorio solo en los
   repos de producto (decisión de Juan Carlos, 22/11: en `software-factory` y `factory-sandbox` se decide en cada merge, como hábito); en el próximo ítem, confirmar que el autor del commit ya sale `agenttic-factory[bot]`.
-- **Próxima sesión: bajar las intervenciones humanas sobre la 0.24, para seguir midiendo** (decisión de Juan Carlos, 22/11).
+- **En curso: bajar las intervenciones humanas sobre la 0.24, para seguir midiendo** (decisión de Juan Carlos, 22/11; plan cerrado el 28/11).
   Hoy son 6–7 por ítem: Investigate, responder el triage, mover a Planning, lanzar la revisión del plan, Build, lanzar la Review y merge.
-  - **Automatizables en la 0.24:** *Auto-start runs* (arrancan solos el triage y la review del PR de la Factory) y una regla en
-    `issueCommentCreated` que pasa la tarjeta a Planning cuando la respuesta al triage trae `/plan` (responder = aprobar, en un paso).
-  - **Quedan 4, no 3:** responder con `/plan`, lanzar la revisión del plan, Build y merge. La revisión del plan no se automatiza en
-    Mastra porque debe correr con otro modelo (decisión del 22/11) y la 0.24 no deja elegir modelo por etapa.
-  - **Para llegar a 3, opción a decidir al empezar:** que la revisión del plan corra **fuera de Mastra**, en un GitHub Action que se
-    dispara con el comentario del plan, llama a Opus con la skill `factory-plan-review` y publica el veredicto y `plan:aprobado`.
-    A favor: modelo libre y automática. En contra: llave de Anthropic como secreto en GitHub, la skill en dos lugares y un costo
-    aparte del workspace `factory`.
-  - Cada automatización en una rama, una a la vez, probada con un issue de `factory-sandbox`, midiendo tiempos y costo frente al #27.
+  - **Rama 1 · `factory-11/auto-start`** (en `factory-server`): regla propia en `issueCommentCreated` sin re-triage, y *Auto-start runs*
+    encendido solo en el proyecto de `factory-sandbox`. Saca Investigate y lanzar la Review.
+  - **Rama 2 · `factory-11/regla-plan`:** `/plan` de una persona con escritura, con la tarjeta en Triage → Planning (responder = aprobar).
+    **Sin `/plan` no pasa nada** (decisión del 28/11).
+  - **La revisión del plan sigue manual, con Opus en una sesión nueva** (decisión del 28/11): el GitHub Action quedó descartado porque
+    dejaría la llave de Anthropic fuera de la Factory. Resultado esperado: **4 intervenciones** (`/plan`, revisión del plan, Build y merge).
+  - Cada rama, una a la vez, probada con un issue nuevo de `factory-sandbox`, midiendo tiempos y costo frente al #27. Detalle en la entrada del 28/11.
 - **Después: subir Mastra de la 0.24 a la 0.29** (ítem propio en FACTORY). Leer el changelog 0.25–0.29, rehacer el tablero y el gate
   `plan:aprobado`, configurar `coAuthor` y probar en local con la base restaurada desde R2 antes de desplegar. Ver
   [[fase-4-e2b-y-version-de-mastra-2026-11-16]]. Las automatizaciones de la 0.24 se rehacen sobre el mecanismo nuevo.
@@ -82,6 +80,26 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
 **2026-12-01** Railway deja de leer Config as Code. Los recordatorios del 22 y el 29 están en Google Calendar.
 
 **Recordatorios:** revisar *Auto-approve tools* después de cada deploy (el 01/11 siguió activo tras un redeploy; falta confirmar si ahora persiste). *Interaction limits* de `factory-sandbox` vencen el **2027-04-27**. No empujar commits a un PR de la Factory: el builder los revierte (el 02/11 revirtió el segundo commit roto a los 4 s; el primero, ese día y en el #25, no lo revirtió).
+
+## 28/11 (22:40) — plan para bajar intervenciones en la 0.24 (decidido, sin código todavía)
+
+- **Revisión del plan: sigue manual, con Opus en una sesión nueva de la Factory** (decisión de Juan Carlos, 28/11). Se descartó el
+  GitHub Action con Opus: la llave de Anthropic quedaría viva en un job que lee texto de issues (lo puede escribir cualquiera) y una
+  inyección podría sacarla en un comentario. **Regla de Juan Carlos: ninguna llave queda expuesta fuera de la Factory.** Se retoma
+  cuando Mastra deje elegir modelo por etapa, dentro del servidor.
+- **Sin `/plan` no pasa nada** (decisión de Juan Carlos, 28/11): una respuesta al triage sin `/plan` no rehace el triage ni mueve la tarjeta.
+- **Hallazgos al leer el código de la 0.24** (`integrations/github/default-rules.js` y `rules/dispatcher.js`):
+  - La regla por defecto de `issueCommentCreated` pide re-triage con cualquier comentario de una persona con escritura si la tarjeta está
+    en Triage **o en Planning**. Con *Auto-start* apagado queda propuesta; encendido arranca sola (en Planning, un triage en paralelo al
+    plan). Por eso la regla propia va en la misma rama que *Auto-start*.
+  - Un evento de GitHub que mueve una tarjeta a una fase de trabajo pide permiso salvo con *Auto-start* (o la tarjeta armada): la regla
+    `/plan` depende de *Auto-start*. El orden auto-start → `/plan` es obligatorio, no de gusto.
+  - Con *Auto-start*, los issues de autores sin permiso siguen pidiendo aprobación; la review de un PR de la Factory no pide permiso.
+  - *Auto-start runs* es un ajuste por proyecto en la UI, no código: se enciende solo en el proyecto de `factory-sandbox`.
+- **Por decidir en la rama 1:** `issueEdited`, `issueCommentEdited` e `issueCommentDeleted` también piden re-triage por defecto y con
+  *Auto-start* arrancarían solos. Propuesta: el mismo criterio que sin `/plan` (no pasa nada).
+- **Hecho hoy:** commit del vault (`da89f55`, entrada del 23/11) y diagramas al 28/11 ([[diagramas-fabrica]]). El push se hace desde la
+  sesión en la nube (la VM del escritorio no tiene SSH). **El lienzo de Claude Design sigue al 07/11.**
 
 ## 23/11 (08:50) — costos del #27 (22/11) leídos
 
