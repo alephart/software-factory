@@ -1,0 +1,83 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Aislamiento.dc.html": {
+      "h": 1544,
+      "title": "05 · Aislamiento: E2B vs exe.dev",
+      "w": 2352,
+      "x": 0,
+      "y": 5440
+    },
+    "Cloudflare.dc.html": {
+      "h": 1400,
+      "title": "06 · Tercera candidata: Cloudflare Sandboxes",
+      "w": 2352,
+      "x": 0,
+      "y": 7104
+    },
+    "Agent37.dc.html": {
+      "h": 1400,
+      "title": "07 · Cuarta candidata: Agent37",
+      "w": 2352,
+      "x": 0,
+      "y": 8624
+    },
+    "Costo.dc.html": {
+      "h": 1504,
+      "title": "08 · Dónde está el costo de la Factory",
+      "w": 2352,
+      "x": 0,
+      "y": 10144
+    },
+    "Avance.dc.html": {
+      "h": 1344,
+      "title": "02 · Avance del plan hasta la meta",
+      "w": 2352,
+      "x": 0,
+      "y": 1376
+    },
+    "Main.dc.html": {
+      "h": 1256,
+      "title": "01 · Cómo funciona hoy",
+      "w": 2352,
+      "x": 0,
+      "y": 0
+    },
+    "Mejoras.dc.html": {
+      "h": 1080,
+      "title": "03 · Qué se logra con A, B, C y D",
+      "w": 2352,
+      "x": 0,
+      "y": 2840
+    },
+    "Seguridad.dc.html": {
+      "h": 1280,
+      "title": "04 · Seguridad y equipo rojo",
+      "w": 2352,
+      "x": 0,
+      "y": 4040
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-07T03:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "Avance.dc.html",
+    "Mejoras.dc.html",
+    "Seguridad.dc.html",
+    "Aislamiento.dc.html",
+    "Cloudflare.dc.html",
+    "Agent37.dc.html",
+    "Costo.dc.html"
+  ],
+  "pages": [],
+  "title": "Software Factory · diagramas"
+}
