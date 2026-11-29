@@ -170,3 +170,25 @@ revisión del plan), Haiku 4.5 USD 0,02. No hubo más actividad de la Factory es
 - **Opus casi no cambió** (USD 1,72 frente a 1,86): la revisión del plan no se recortó (decisión del 02/11). Ahora pesa **35% del ítem**:
   es el blanco natural de la prioridad 2 (modelo por etapa) y del carril express (A), que la salta en ítems de ≤ 2 puntos.
 - Con ~USD 5 por ítem: 10 ítems/mes ≈ USD 50 y 20 ≈ USD 100, más los USD 5 de Railway. Hacen falta más ítems medidos para afirmarlo.
+
+## #27 en E2B (22/11, leído el 23/11)
+
+| Día | Recorrido | Sonnet 5.5 | Opus 5.5 | Haiku 4.5 | Anthropic | E2B | Total |
+|---|---|---|---|---|---|---|---|
+| 22/11 | #27 → PR #28: triage, plan v1, revisión del plan **con Sonnet**, build (falló 1 vez por identidad git), review, 1 ronda de cambios | ~4,11 (4,43 − 0,32 de la verificación) | — | 0,05 | **~4,16** | **~0,27** | **~4,43** |
+
+- E2B: USD 0,30 del día (4 sandboxes, 1,84 h a 2 vCPU / 4 GiB; tarifas 0,0504 vCPU-h y 0,0162 GiB-h); se restan ~13 min de la verificación.
+- **E2B ~6% del ítem.** Se cobra por segundo con la sandbox corriendo, trabaje o no; pausada o muerta no se cobra.
+- **Lo que falta para cerrar el modelo de costo:**
+  1. **Costo por etapa.** La consola agrupa por día y modelo. La API de uso de Anthropic (Admin API, `usage_report/messages`) da tokens
+     por minuto (`bucket_width=1m`) y por llave: cruzarlo con la tabla de horas de cada recorrido da triage / plan / revisión / build / review.
+     Con eso se responde por qué Sonnet subió y cuánto vale la revisión del plan con Sonnet frente a Opus.
+  2. **Costo por sandbox.** Lista de sandboxes de E2B (o su API) con inicio, pausa y duración: cuánto es trabajo y cuánto espera.
+  3. **El flujo objetivo medido:** un ítem con la revisión del plan en Opus (y, si se decide, por GitHub Action: ahí el costo sale del
+     workspace `factory` y hay que sumarlo aparte).
+  4. **Fijos del mes en la misma tabla:** Railway USD 5; R2 del respaldo; minutos de GitHub Actions (CI por PR); Plane y Sentry en Free.
+     E2B Hobby se consume de los USD 100 de crédito; Pro (USD 150/mes) solo si hace falta más de 1 h continua o más concurrencia.
+  5. **Tiempo humano:** 6–7 intervenciones y ~25 min de trabajo real por ítem; es el costo que la próxima sesión quiere bajar.
+  6. **Monorepo de CC:** instalar dependencias y correr pruebas alarga la sandbox; medir antes de proyectar.
+  7. **Topes:** límite de gasto del workspace `factory` (la llave entra a la sandbox) y alerta de uso en E2B (*Limits*).
+- Proyección provisional (Sonnet en todo): ~USD 4,4 por ítem → 20 ítems/mes ≈ USD 90 + 5 de Railway. Con Opus en la revisión del plan, más.

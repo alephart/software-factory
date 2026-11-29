@@ -28,7 +28,7 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
 
 **Siguiente — al 22/11 (fase 4 en uso; ver entradas del 21 y 22/11):**
 - **Hecho:** E2B activo (4.1) y respaldo diario a R2 con restauración probada (4.1b). Primer recorrido completo en E2B (#27 → PR #28).
-- **Pendiente de cierre del 22/11:** leer costos del 22/11 (Anthropic y E2B, ver entrada de las 11:40); PR #16 desplegado el 22/11
+- **Pendiente de cierre del 22/11:** costos del 22/11 leídos el 23/11 (~USD 4,4 el ítem, ver entrada del 23/11); PR #16 desplegado el 22/11
   (esa vez llegó la alerta, como se esperaba): comprobar en el redeploy siguiente que ya no llega; *squash* obligatorio solo en los
   repos de producto (decisión de Juan Carlos, 22/11: en `software-factory` y `factory-sandbox` se decide en cada merge, como hábito); en el próximo ítem, confirmar que el autor del commit ya sale `agenttic-factory[bot]`.
 - **Próxima sesión: bajar las intervenciones humanas sobre la 0.24, para seguir midiendo** (decisión de Juan Carlos, 22/11).
@@ -82,6 +82,19 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
 **2026-12-01** Railway deja de leer Config as Code. Los recordatorios del 22 y el 29 están en Google Calendar.
 
 **Recordatorios:** revisar *Auto-approve tools* después de cada deploy (el 01/11 siguió activo tras un redeploy; falta confirmar si ahora persiste). *Interaction limits* de `factory-sandbox` vencen el **2027-04-27**. No empujar commits a un PR de la Factory: el builder los revierte (el 02/11 revirtió el segundo commit roto a los 4 s; el primero, ese día y en el #25, no lo revirtió).
+
+## 23/11 (08:50) — costos del #27 (22/11) leídos
+
+- **Anthropic** (llave `factory-agenttia-prod`, workspace `factory`, 22/11 UTC): **USD 4,48** = Sonnet 5.5 4,43 + Haiku 4.5 0,05; sin Opus,
+  como se esperaba. Menos la verificación de las 05:00 UTC (~0,32) → **~USD 4,16 el ítem**.
+- **E2B** (22/11 GMT-5): **USD 0,30**, 4 sandboxes, 3,68 vCPU-h y 7,36 GiB-h → 1,84 h de sandbox a 2 vCPU / 4 GiB (~USD 0,166/h).
+  Las 4 = verificación (~13 min, ~0,04) + Work + Review + revisión del plan. **~USD 0,27 el ítem** (estimado: 0,30).
+- **Total del ítem ≈ USD 4,4; E2B pesa ~6%.** Confirma la comparativa del 08/11: el ahorro está en los tokens.
+- **E2B cobra reloj, no trabajo:** ~1,6 h de sandbox para un ítem de 59 min con ~25 min de trabajo. El tiempo muerto (pausa de 28 min)
+  se paga mientras la sandbox no se pause. Las pausadas **no se cobran** (docs de E2B): la limpieza es por higiene y seguridad, no por costo.
+- **No comparable todavía con el #24 (USD 4,86):** la revisión del plan corrió con Sonnet; con Opus (decisión del 22/11) el ítem subiría.
+  Sonnet pasó de 3,12 a ~4,1 incluyendo esa revisión: sin costo por etapa no se sabe si pesó la revisión, el build fallido por identidad
+  git o algo de E2B. Detalle y lo que falta en [[costo-por-item-2026-11-02]].
 
 ## 22/11 (11:40) — primer recorrido completo en E2B: issue #27 → PR #28
 
