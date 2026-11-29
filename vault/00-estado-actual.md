@@ -33,10 +33,10 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
   repos de producto (decisión de Juan Carlos, 22/11: en `software-factory` y `factory-sandbox` se decide en cada merge, como hábito); en el próximo ítem, confirmar que el autor del commit ya sale `agenttic-factory[bot]`.
 - **En curso: bajar las intervenciones humanas sobre la 0.24, para seguir midiendo** (decisión de Juan Carlos, 22/11; plan cerrado el 28/11).
   Hoy son 6–7 por ítem: Investigate, responder el triage, mover a Planning, lanzar la revisión del plan, Build, lanzar la Review y merge.
-  - **Rama 1 · `factory-11/auto-start`** (en `factory-server`): regla propia en `issueCommentCreated` sin re-triage, y *Auto-start runs*
+  - **Rama 1 · `factory-11/auto-start`** (en `factory-server`): reglas propias de comentarios y ediciones sin re-triage, y *Auto-start runs*
     encendido solo en el proyecto de `factory-sandbox`. Saca Investigate y lanzar la Review.
-  - **Rama 2 · `factory-11/regla-plan`:** `/plan` de una persona con escritura, con la tarjeta en Triage → Planning (responder = aprobar).
-    **Sin `/plan` no pasa nada** (decisión del 28/11).
+  - **Rama 2 · `factory-11/regla-plan`:** `/plan` de una persona con escritura, con la tarjeta en Triage → Planning (responder = aprobar);
+    `/triage` rehace el triage. **Sin comando no pasa nada, y editar o borrar tampoco hace nada** (decisiones del 28/11).
   - **La revisión del plan sigue manual, con Opus en una sesión nueva** (decisión del 28/11): el GitHub Action quedó descartado porque
     dejaría la llave de Anthropic fuera de la Factory. Resultado esperado: **4 intervenciones** (`/plan`, revisión del plan, Build y merge).
   - Cada rama, una a la vez, probada con un issue nuevo de `factory-sandbox`, midiendo tiempos y costo frente al #27. Detalle en la entrada del 28/11.
@@ -98,8 +98,12 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
     `/plan` depende de *Auto-start*. El orden auto-start → `/plan` es obligatorio, no de gusto.
   - Con *Auto-start*, los issues de autores sin permiso siguen pidiendo aprobación; la review de un PR de la Factory no pide permiso.
   - *Auto-start runs* es un ajuste por proyecto en la UI, no código: se enciende solo en el proyecto de `factory-sandbox`.
-- **Por decidir en la rama 1:** `issueEdited`, `issueCommentEdited` e `issueCommentDeleted` también piden re-triage por defecto y con
-  *Auto-start* arrancarían solos. Propuesta: el mismo criterio que sin `/plan` (no pasa nada).
+- **Editar y borrar (decisión de Juan Carlos, 28/11): no pasa nada.** `issueEdited`, `issueCommentEdited` e `issueCommentDeleted` piden
+  re-triage por defecto y con *Auto-start* arrancarían solos: la rama 1 los reemplaza. Una edición no dice qué se quiere (corregir,
+  hacer o deshacer) y las skills ya citan la hora de edición. **Para rehacer el triage: comentar `/triage`** con la tarjeta en Triage
+  (va en la rama 2, junto a `/plan`). Arrepentirse de algo = comentario nuevo.
+- **Lienzo de Claude Design con control de versiones en git** (decisión de Juan Carlos, 28/11): `vault/03-modelo/lienzo/`. Se exporta
+  antes y después de cada cambio. Copia del 07/11 hecha; falta actualizarlo al 28/11.
 - **Hecho hoy:** commit del vault (`da89f55`, entrada del 23/11) y diagramas al 28/11 ([[diagramas-fabrica]]). El push se hace desde la
   sesión en la nube (la VM del escritorio no tiene SSH). **El lienzo de Claude Design sigue al 07/11.**
 - **Entrada (confirmado, ya estaba decidido el 24/10):** la puerta única es Plane. Sentry → Intake de Plane (`sentry-to-plane`, con OK)

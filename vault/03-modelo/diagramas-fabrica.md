@@ -11,7 +11,7 @@ Volver a [[README]] · Plan: [[plan-fabrica-2026-10-24]] · Costo: [[costo-por-i
 > **Versión visual (la que se usa para explicar):** lienzo de Claude Design «Software Factory · diagramas» —
 > https://claude.ai/artifact/AwAuCkjgLVqRpcatthcU7j (01 Cómo funciona hoy · 02 Avance del plan · 03 A, B, C y D · 04 Seguridad y equipo rojo).
 > Esta nota guarda las mismas ideas en Mermaid para leerlas dentro del vault. **Esta nota está al 28/11; el lienzo, al 07/11** (pendiente
-> de actualizar). No se sincronizan solos: al cambiar uno, actualizar el otro.
+> de actualizar). No se sincronizan solos: al cambiar uno, actualizar el otro. Copia versionada del lienzo en [[lienzo/README|lienzo/]].
 
 ## 01 · Cómo funciona hoy (al 28/11)
 
@@ -92,8 +92,9 @@ flowchart TB
   W1["Issue nuevo de un autor con escritura<br/>→ tarjeta en Intake"]:::artifact
   T1["factory-triage arranca solo<br/>Auto-start runs · rama 1"]:::auto
   H1(["1 · Persona responde el triage<br/>con /plan en el comentario"]):::human
-  RULE{{"Regla propia en issueCommentCreated · rama 2<br/>¿/plan, autor con escritura y tarjeta en Triage?"}}:::gate
-  NADA["No pasa nada<br/>sin re-triage ni cambio de etapa"]:::neutral
+  RULE{{"Regla propia de comentarios · rama 2<br/>¿/plan o /triage, autor con escritura y tarjeta en Triage?"}}:::gate
+  NADA["No pasa nada<br/>sin re-triage ni cambio de etapa<br/>editar o borrar tampoco hace nada"]:::neutral
+  RT["/triage rehace el triage<br/>con el texto actual · rama 2"]:::auto
   PL["Pasa a Planning solo<br/>factory-plan publica el plan vN"]:::auto
   H2(["2 · Persona abre una sesión nueva con Opus<br/>factory-plan-review"]):::human
   V{"Veredicto del plan"}:::gate
@@ -108,6 +109,7 @@ flowchart TB
   M(["4 · Merge humano"]):::human
   W1 --> T1 --> H1 --> RULE
   RULE -- "no" --> NADA
+  RULE -- "/triage" --> RT --> H1
   RULE -- "sí" --> PL --> H2 --> V
   V -- "AJUSTAR o REPLANTEAR" --> H5 --> PL
   V -- "APROBAR" --> H3 --> GATE1 -- "sí" --> B --> R1 --> R2
