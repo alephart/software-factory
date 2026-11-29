@@ -1,7 +1,7 @@
 ---
 tags: [modelo, fase-4, e2b, mastra, factory-server]
 creado: 2026-11-16
-actualizado: 2026-11-16
+actualizado: 2026-11-28
 estado: en-curso
 item: FACTORY-11 (fase 4) · FACTORY-12 (versión de Mastra)
 ---
@@ -132,6 +132,12 @@ Propuesta de Juan Carlos: bajar las intervenciones humanas. La 0.24 permite regl
 
 Orden propuesto: primero el recorrido con el flujo actual (línea base), después las automatizaciones en una rama, una a la vez y
 probadas en `factory-sandbox`.
+
+**Decidido el 28/11 (Juan Carlos):** se hacen *Auto-start runs* y la regla `/plan`; la revisión del plan sigue manual con Opus en una
+sesión nueva (el GitHub Action quedó descartado: ninguna llave fuera de la Factory); sin `/plan` no pasa nada. **Hallazgos del 28/11 en el código:**
+el re-triage por defecto también corre con la tarjeta en **Planning**, así que la regla propia va en la misma rama que *Auto-start*; y un
+evento de GitHub que mueve la tarjeta a una fase de trabajo pide permiso salvo con *Auto-start*, así que `/plan` va después. Ver la entrada
+del 28/11 en [[00-estado-actual]].
 
 ## Versión de Mastra: 0.24 frente a 0.28
 
