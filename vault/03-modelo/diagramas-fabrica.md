@@ -169,6 +169,7 @@ flowchart TB
 
   subgraph CC["CC · primer producto desde el 16/11"]
     C1["3.1 · staging y producción ✓ 07/11<br/>Wait for CI"]:::done
+    DORA["Línea base DORA ✓ 28/11<br/>medición mensual · falta recuperación"]:::partial
     SEP["3 · Separar CC y Agenttia ✓<br/>ADR 040 aceptado 16/11 · falta su commit"]:::partial
     CZ["Congelado 23–28/11 · EMA<br/>autodeploy vuelve el 29/11"]:::hard
     GHT["Antes de la App en CC:<br/>alcance del GH_TOKEN"]:::todo
@@ -177,6 +178,8 @@ flowchart TB
     C2["3.2 · Sentry · sin fecha"]:::todo
     E1N["E1 · escáneres de seguridad en CI"]:::todo
     C1 --> SEP --> GHT --> APP
+    C1 --> DORA
+    DORA -. "compara" .-> APP
     C1 --> CZ
     TM --> APP
     C1 --> C2

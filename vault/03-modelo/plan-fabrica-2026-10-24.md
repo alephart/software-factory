@@ -1,6 +1,7 @@
 ---
 tags: [modelo, plan, factory-server]
 creado: 2026-10-24
+actualizado: 2026-11-28
 estado: propuesto
 item: FACTORY-11
 ---
@@ -99,6 +100,7 @@ Si el formato del comentario de *request changes* no coincide con el que espera 
 | Tiempo de Intake a merge | Plane + GitHub |
 | Horas humanas por ítem (triage, revisión) | DoD v0.3 (línea de esfuerzo) |
 | Incidentes en producción atribuibles a PRs de la Factory | Sentry + Plane |
+| DORA por producto (frecuencia, lead time, tasa de fallos, recuperación), desde el 28/11 | GitHub + Railway + Sentry · [[dora-cc-y-agenttia]] |
 
 ## Riesgos
 

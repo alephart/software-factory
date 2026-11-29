@@ -1,7 +1,7 @@
 ---
 tags: [moc, software-factory]
 creado: 2026-09-28
-actualizado: 2026-11-16
+actualizado: 2026-11-28
 ---
 
 # Vault — Agenttic Software Factory
@@ -31,6 +31,8 @@ No se trata de demostrar que un equipo pequeño iguala a uno grande. Se trata de
   - [[costo-por-item-2026-11-02]] — costo medido de la Factory (Railway y modelos) y plan para bajar el costo por ítem
   - [[fase-4-e2b-y-version-de-mastra-2026-11-16]] — fase 4: proveedores de sandbox, E2B, respaldo y comparación de Mastra 0.24 frente a 0.28 (decisiones abiertas)
   - [[diagramas-fabrica]] — diagramas del proceso actual, avance del plan, piezas A–D de ECC y seguridad (Mermaid; versión visual en Claude Design)
+  - [[modelo-arquitectura-agentica-2026-11-23]] — el modelo propio de Juan Carlos (tronco, carriles, gobierno) frente a la SF: mapa, carriles de CC y Agenttia, preguntas abiertas
+  - [[dora-cc-y-agenttia]] — métricas DORA por producto: línea base de CC (28/11), Agenttia sin producción, script y registro mensual
   - [[separacion-cc-agenttia]] — punto 3 del 07/11: qué es de CC, qué se entrega y cómo pasa a Agenttia (por decidir)
 - **04 — Plantillas**
   - [[intake]] — v0.4, evidencia según tipo

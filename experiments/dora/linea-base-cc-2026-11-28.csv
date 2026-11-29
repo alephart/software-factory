@@ -1,0 +1,30 @@
+pr,fecha,tipo,lead_time_h,titulo
+196,2026-09-01,fix,21.0,fix(agent): fidelidad RAG por confianza + señal de primer turno (incidente MARCELA)
+198,2026-09-01,otro,0.8,feat(agent;admin;portal): registro de prompt layers + dashboard de dials + correo de bienvenida real
+201,2026-09-01,fix,0.0,fix(portal): alinear saludo de /activate con el correo real de bienvenida
+202,2026-09-01,otro,0.1,feat(admin;portal): reorganizar mensajes de onboarding + credenciales reales
+205,2026-09-02,fix,0.3,fix(portal;admin): contraseña por defecto en login + ocultar PDF/video/agenda en correo de activación
+206,2026-09-08,fix,0.1,fix(agenda): ampliar ventana del day-picker público de 3 a 4 semanas
+212,2026-09-30,fix,70.7,fix(agent): handoff falso por eco tardío + primer turno sin tools (incidente IMEC) — prod
+214,2026-10-05,fix,0.1,fix(db): revocar EXECUTE público de match_platform_agent_knowledge (AGENT-21)
+123,2026-10-05,otro,1085.7,docs: asegura ADRs pendientes y comando de planeación
+207,2026-10-05,otro,231.1,docs: migrar CLAUDE.md a AGENTS.md y actualizar estado de staging/Supabase
+215,2026-10-05,otro,0.1,docs(agents): subagentes como builders/reviewer y referencias a AGENTS.md
+216,2026-10-06,otro,44.1,docs: ADR 035 precios de catálogo; brief AGENT-38; despliegues en ENVIRONMENTS y ADR 034
+217,2026-10-06,otro,0.1,docs(adr): marcar ADR 034 y apéndices como Reemplazado (ver ADR 036; pendiente)
+219,2026-10-07,fix,0.2,fix(agent): la regla de fidelidad RAG permite resaltar precios con negritas
+221,2026-10-07,fix,1.5,fix(agent): eco por contenido y envío en orden (handoff falso y burbujas desordenadas; EMA)
+222,2026-10-07,fix,0.0,fix(agent): convertir el messageTimestamp Long de Baileys en ecos de WasenderAPI
+223,2026-10-10,release,108.6,feat: cc-staging y precios de catálogo (AGENT-38; PLATFORM-59)
+229,2026-10-11,release,21.0,chore(release): cc-stage a master — agenda (BOOKING-7/8) y cc-staging completo (PLATFORM-62)
+235,2026-10-12,release,1.6,chore(release): cc-stage a master — CI; tag y Release automáticos (PLATFORM-63)
+240,2026-10-22,release,257.4,release: request_advisor (AGENT-46) y documentación de cierre de cc-staging
+244,2026-10-27,fix,0.1,fix(portal): importar contactos de WhatsApp en lotes (listas grandes)
+249,2026-10-30,release,175.6,release: runbook de despliegue y operación (documentación)
+252,2026-10-31,release,46.7,Release: cc-stage → master (alertas al dueño; ediciones de mensaje; limpieza docs)
+255,2026-10-31,release,0.2,Release: cc-stage → master (ediciones secretEncryptedMessage)
+259,2026-11-04,release,4.3,release: ventana de agendamiento configurable por proveedor (BOOKING-11)
+266,2026-11-06,release,47.3,release: cc-stage → master (0.15.1)
+271,2026-11-08,release,3.9,release: runtime dentro del gate de CI con Wait for CI (PLATFORM-74; PLATFORM-75)
+273,2026-11-16,fix,0.1,fix: runtime de producción en agent.conversionchat.co
+276,2026-11-17,release,10.3,release: buscador en Conversaciones y Handoff (PORTAL-18) + ADR 040

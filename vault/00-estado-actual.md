@@ -40,6 +40,8 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
   - **La revisión del plan sigue manual, con Opus en una sesión nueva** (decisión del 28/11): el GitHub Action quedó descartado porque
     dejaría la llave de Anthropic fuera de la Factory. Resultado esperado: **4 intervenciones** (`/plan`, revisión del plan, Build y merge).
   - Cada rama, una a la vez, probada con un issue nuevo de `factory-sandbox`, midiendo tiempos y costo frente al #27. Detalle en la entrada del 28/11.
+- **Medir DORA cada mes** en CC y Agenttia (`experiments/dora/medir-dora.py`, registro en [[dora-cc-y-agenttia]]); próxima: ~28/12.
+  Confirmar la regla de decisión antes de que la Factory entre a CC.
 - **Después: subir Mastra de la 0.24 a la 0.29** (ítem propio en FACTORY). Leer el changelog 0.25–0.29, rehacer el tablero y el gate
   `plan:aprobado`, configurar `coAuthor` y probar en local con la base restaurada desde R2 antes de desplegar. Ver
   [[fase-4-e2b-y-version-de-mastra-2026-11-16]]. Las automatizaciones de la 0.24 se rehacen sobre el mecanismo nuevo.
@@ -100,6 +102,15 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
   *Auto-start* arrancarían solos. Propuesta: el mismo criterio que sin `/plan` (no pasa nada).
 - **Hecho hoy:** commit del vault (`da89f55`, entrada del 23/11) y diagramas al 28/11 ([[diagramas-fabrica]]). El push se hace desde la
   sesión en la nube (la VM del escritorio no tiene SSH). **El lienzo de Claude Design sigue al 07/11.**
+- **Entrada (confirmado, ya estaba decidido el 24/10):** la puerta única es Plane. Sentry → Intake de Plane (`sentry-to-plane`, con OK)
+  → triage de producto → `destino:factory` → issue en GitHub → Factory. Sentry no abre issues ni entra a la Factory directo. Los
+  puentes son del bloque 5; antes faltan Sentry en CC (3.2), SANDBOX y `destino:*`.
+- **DORA desde hoy, en CC y Agenttia** (decisión de Juan Carlos, 28/11): línea base de CC antes de la Factory en
+  [[dora-cc-y-agenttia]] (30 días: 8 cambios, 1,8 por semana, lead time mediana 7,3 h, tasa de fallos 12 % como cota). Agenttia: 0
+  (sin producción). Script en `experiments/dora/`. Falta: tiempo de recuperación (Sentry) y merge → deploy (Railway). La regla de
+  decisión está propuesta y **falta confirmarla**.
+- **Nota nueva [[modelo-arquitectura-agentica-2026-11-23]]:** el análisis del 23/11 (mapa del modelo frente a la SF, carriles, plugins,
+  huecos) no estaba en el vault. Sus 6 preguntas siguen abiertas.
 
 ## 23/11 (08:50) — costos del #27 (22/11) leídos
 
