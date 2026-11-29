@@ -9,9 +9,10 @@ actualizado: 2026-11-28
 Volver a [[README]] · Plan: [[plan-fabrica-2026-10-24]] · Costo: [[costo-por-item-2026-11-02]] · Estado: [[00-estado-actual]]
 
 > **Versión visual (la que se usa para explicar):** lienzo de Claude Design «Software Factory · diagramas» —
-> https://claude.ai/artifact/AwAuCkjgLVqRpcatthcU7j (01 Cómo funciona hoy · 02 Avance del plan · 03 A, B, C y D · 04 Seguridad y equipo rojo).
-> Esta nota guarda las mismas ideas en Mermaid para leerlas dentro del vault. **Esta nota está al 28/11; el lienzo, al 07/11** (pendiente
-> de actualizar). No se sincronizan solos: al cambiar uno, actualizar el otro. Copia versionada del lienzo en [[lienzo/README|lienzo/]].
+> https://claude.ai/artifact/AwAuCkjgLVqRpcatthcU7j (01 Cómo funciona hoy · 02 Avance del plan · 03 A, B, C y D · 04 Seguridad y equipo rojo ·
+> 05–08 aislamiento y costo · 09 Con Auto-start y /plan).
+> Esta nota guarda las mismas ideas en Mermaid para leerlas dentro del vault. **Esta nota y el lienzo están al 28/11**
+> (lámina 09 nueva: flujo con las automatizaciones). No se sincronizan solos: al cambiar uno, actualizar el otro. Copia versionada del lienzo en [[lienzo/README|lienzo/]].
 
 ## 01 · Cómo funciona hoy (al 28/11)
 

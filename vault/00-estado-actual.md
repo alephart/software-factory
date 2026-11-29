@@ -103,9 +103,10 @@ El historial de sesiones está abajo, de la más nueva a la más vieja.
   hacer o deshacer) y las skills ya citan la hora de edición. **Para rehacer el triage: comentar `/triage`** con la tarjeta en Triage
   (va en la rama 2, junto a `/plan`). Arrepentirse de algo = comentario nuevo.
 - **Lienzo de Claude Design con control de versiones en git** (decisión de Juan Carlos, 28/11): `vault/03-modelo/lienzo/`. Se exporta
-  antes y después de cada cambio. Copia del 07/11 hecha; falta actualizarlo al 28/11.
+  antes y después de cada cambio. **Lienzo al 28/11** (versión `1795928036-b345`): láminas 01, 02 y 04 al día y 09 nueva (flujo con
+  Auto-start, `/plan` y `/triage`).
 - **Hecho hoy:** commit del vault (`da89f55`, entrada del 23/11) y diagramas al 28/11 ([[diagramas-fabrica]]). El push se hace desde la
-  sesión en la nube (la VM del escritorio no tiene SSH). **El lienzo de Claude Design sigue al 07/11.**
+  sesión en la nube (la VM del escritorio no tiene SSH). El lienzo de Claude Design también quedó al 28/11.
 - **Entrada (confirmado, ya estaba decidido el 24/10):** la puerta única es Plane. Sentry → Intake de Plane (`sentry-to-plane`, con OK)
   → triage de producto → `destino:factory` → issue en GitHub → Factory. Sentry no abre issues ni entra a la Factory directo. Los
   puentes son del bloque 5; antes faltan Sentry en CC (3.2), SANDBOX y `destino:*`.

@@ -57,6 +57,13 @@
       "w": 2352,
       "x": 0,
       "y": 4040
+    },
+    "Automatizacion.dc.html": {
+      "h": 1024,
+      "title": "09 · Con Auto-start y /plan (en construcción)",
+      "w": 2352,
+      "x": 0,
+      "y": 11768
     }
   },
   "createdOnFiles": {
@@ -76,7 +83,8 @@
     "Aislamiento.dc.html",
     "Cloudflare.dc.html",
     "Agent37.dc.html",
-    "Costo.dc.html"
+    "Costo.dc.html",
+    "Automatizacion.dc.html"
   ],
   "pages": [],
   "title": "Software Factory · diagramas"
